@@ -1,20 +1,8 @@
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js');
 
-const typingEl = document.querySelector('.typing');
-if (typingEl && !reduced) {
-  const text = typingEl.dataset.text;
-  {
-    let i = 0;
-    typingEl.textContent = '';
-    (function type() {
-      typingEl.textContent = text.slice(0, ++i);
-      if (i < text.length) setTimeout(type, 70);
-    })();
-  }
-}
-
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const reveals = document.querySelectorAll('.reveal');
+
 if (reduced || !('IntersectionObserver' in window)) {
   reveals.forEach(el => el.classList.add('visible'));
 } else {
@@ -25,6 +13,6 @@ if (reduced || !('IntersectionObserver' in window)) {
         io.unobserve(e.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   reveals.forEach(el => io.observe(el));
 }
