@@ -1,12 +1,12 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.documentElement.classList.add('js');
 
 const typingEl = document.querySelector('.typing');
-if (typingEl) {
+if (typingEl && !reduced) {
   const text = typingEl.dataset.text;
-  if (reduced) {
-    typingEl.textContent = text;
-  } else {
+  {
     let i = 0;
+    typingEl.textContent = '';
     (function type() {
       typingEl.textContent = text.slice(0, ++i);
       if (i < text.length) setTimeout(type, 70);

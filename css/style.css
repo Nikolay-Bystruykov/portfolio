@@ -350,9 +350,10 @@ main section { margin: clamp(4rem, 10vh, 6.5rem) 0; }
 .footer .actions { justify-content: center; margin-top: 1.25rem; }
 .copyright { margin-top: 2rem; font-size: .85rem; color: var(--muted); }
 
-/* ---------- Scroll reveal ---------- */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* ---------- Scroll reveal (только при работающем JS: html.js) ---------- */
+.reveal { transition: opacity .55s ease, transform .55s ease; }
+.js .reveal { opacity: 0; transform: translateY(16px); }
+.js .reveal.visible { opacity: 1; transform: none; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 719px) {
